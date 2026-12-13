@@ -1024,6 +1024,38 @@ docker rmi josipv19/josip-os:1.8.3
 docker pull josipv19/josip-os:1.8.3     # mora uspjeti bez prijave
 ```
 
+### 7.5. Objava izvornog koda na GitHubu
+
+Docker Hub sadrži gotovu sliku, u kojoj su JavaScript i CSS smanjeni. Zato je i izvorni kod, zajedno s ovim dokumentom, objavljen u javnom repozitoriju na GitHubu. Tako je za ponavljanje rada dovoljan ovaj PDF (pogl. 3).
+
+1. Prijavi se na [github.com](https://github.com) i otvori **New repository** (`github.com/new`):
+   - **Repository name:** `josip-os`
+   - **Description:** kratak opis i poveznica na Docker Hub
+   - **Visibility:** *Public*; README, `.gitignore` i licencu ne dodaj, jer već postoje u projektu
+   - **Create repository**
+2. U PowerShellu, u mapi projekta (ona koja sadrži Dockerfile):
+
+```powershell
+git init -b main
+git config user.name "Josip Vibovec"
+git config user.email "jvibovec@uniri.hr"
+git add .
+git commit -m "Josip OS 1.8.3 - MMOS 1. seminarski rad (izvorni kod i dokumentacija)"
+git remote add origin https://JosipVibovec@github.com/JosipVibovec/josip-os.git
+git push -u origin main
+```
+
+3. Pri prvom `git push` otvara se prozor **Git Credential Manager**: **Sign in with your browser** → u pregledniku **Authorize**. Korisničko ime u adresi (`JosipVibovec@`) osigurava prijavu pravim računom, ako je na računalu već spremljen neki drugi GitHub račun.
+4. Provjera: [github.com/JosipVibovec/josip-os](https://github.com/JosipVibovec/josip-os) prikazuje Dockerfile, README, `web/`, `nginx/`, slike i dokumente.
+
+Kasnije promjene objavljuju se s tri naredbe:
+
+```powershell
+git add .
+git commit -m "Opis promjene"
+git push
+```
+
 ---
 
 ## 8. Postavljanje na cloud platformu (Render)
