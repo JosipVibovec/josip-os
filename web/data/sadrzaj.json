@@ -1,0 +1,85 @@
+{
+  "_napomena": "Sav osobni sadržaj stranice nalazi se u ovoj datoteci. Uredi je i ponovno izgradi sliku.",
+  "ime": "Josip Vibovec",
+  "uloge": [
+    "student · kontejnerizator · animator scena",
+    "volim kad se stvari pokrenu iz prve",
+    "docker run josip ✓",
+    "pišem dokumentaciju koju ljudi stvarno čitaju"
+  ],
+  "o_meni": "Bok! Ja sam Josip, student koji se trenutno bavi dvjema naizgled potpuno različitim stvarima: operacijskim sustavima i kontejnerima (MMOS) te animacijom i virtualnim scenama (RAN). Zato ova stranica izgleda kao mali operacijski sustav koji živi u animiranoj sceni, a cijela radi iz jednog Docker kontejnera.",
+  "cinjenice": [
+    "studiram i učim kako stvari rade ispod haube",
+    "kolegiji koji me trenutno zaokupljaju: MMOS i RAN",
+    "ova stranica je moj prvi javno objavljeni Docker kontejner",
+    "omiljena naredba: docker compose up -d"
+  ],
+  "vjestine": [
+    {
+      "naziv": "Docker i kontejneri",
+      "razina": 75
+    },
+    {
+      "naziv": "Linux i komandna linija",
+      "razina": 70
+    },
+    {
+      "naziv": "HTML · CSS · JavaScript",
+      "razina": 65
+    },
+    {
+      "naziv": "Animacija i 3D scene",
+      "razina": 60
+    },
+    {
+      "naziv": "Mreže i virtualizacija",
+      "razina": 60
+    }
+  ],
+  "projekti": [
+    {
+      "ikona": "🐳",
+      "naziv": "Josip OS",
+      "opis": "Ova stranica: osobna stranica u obliku mini operacijskog sustava s terminalom, pokrenuta iz nginx kontejnera u oblaku.",
+      "oznake": [
+        "Docker",
+        "nginx",
+        "JavaScript"
+      ],
+      "poveznica": "terminal.html"
+    },
+    {
+      "ikona": "🎬",
+      "naziv": "Virtualna scena (RAN)",
+      "opis": "Animirana 3D scena izrađena u sklopu kolegija o animaciji i virtualnim scenama.",
+      "oznake": [
+        "animacija",
+        "3D",
+        "scena"
+      ],
+      "poveznica": ""
+    },
+    {
+      "ikona": "🖧",
+      "naziv": "MMOS laboratorij",
+      "opis": "Vježbe s virtualizacijom, mrežama i kontejnerima: od prve docker run naredbe do vlastite slike na Docker Hubu.",
+      "oznake": [
+        "virtualizacija",
+        "mreže",
+        "Linux"
+      ],
+      "poveznica": "terminal.html?naredba=vjezbe"
+    }
+  ],
+  "email_maskiran": "cmguaXJpbnVAY2V2b2Jpdmo=",
+  "poveznice": [
+    {
+      "naziv": "Docker Hub",
+      "url": "https://hub.docker.com/r/josipv19/josip-os"
+    },
+    {
+      "naziv": "Josip OS na cloudu (Render)",
+      "url": "https://josip-os.onrender.com"
+    }
+  ]
+}

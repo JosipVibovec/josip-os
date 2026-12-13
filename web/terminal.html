@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- Josip OS · terminal · autor: Josip Vibovec · MMOS seminar 1 -->
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal · Josip OS</title>
+  <meta name="description" content="Interaktivni terminal Josip OS-a: igre, ASCII gradovi, MMOS lab (Docker, mreže, Kubernetes), kviz.">
+  <meta name="author" content="Josip Vibovec">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Pregled poveznice na društvenim mrežama i u porukama (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Josip OS">
+  <meta property="og:title" content="Terminal · Josip OS">
+  <meta property="og:description" content="Interaktivni terminal Josip OS-a: igre, ASCII gradovi, MMOS lab (Docker, mreže, Kubernetes), kviz.">
+  <meta property="og:image" content="https://josip-os.onrender.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="hr_HR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-stranica="terminal">
+  <!-- Animirana pozadinska scena: kontejneri koji plutaju po "oceanu" -->
+  <canvas id="scena" aria-hidden="true"></canvas>
+
+  <!-- ===== BOOT ZASLON (prikazuje se jednom po posjetu) ===== -->
+  <div id="boot" role="status" aria-live="polite">
+    <pre id="boot-log"></pre>
+    <button id="boot-skip" type="button">Preskoči ▸</button>
+  </div>
+
+  <header class="traka">
+    <a class="logo" href="index.html" title="Početna">◆ Josip&nbsp;OS</a>
+    <button id="hamburger" class="hamburger" type="button" aria-label="Izbornik" aria-expanded="false" aria-controls="glavni-izbornik"><span></span><span></span><span></span></button>
+    <nav id="glavni-izbornik" aria-label="Glavna navigacija">
+      <a href="index.html">početna</a>
+      <a href="o-meni.html">o_meni</a>
+      <a href="terminal.html">terminal</a>
+      <a href="projekti.html">projekti</a>
+      <a href="kontakt.html">kontakt</a>
+    </nav>
+    <button id="tema" type="button" title="Promijeni temu" aria-label="Promijeni temu">◐</button>
+  </header>
+
+  <main>
+    <section class="naslov-stranice">
+      <h1>~/terminal</h1>
+      <p>Josip OS radi kao mali operacijski sustav. Upiši naredbu ili klikni neku od ponuđenih ispod terminala.
+      Strelice ↑ ↓ vraćaju prethodne naredbe, a <kbd>Tab</kbd> dovršava naziv.</p>
+      <p><button type="button" class="gumb" data-naredba="profesor">▶ Obilazak projekta (30 s)</button>
+      <span class="savjet-tekst">· zaustavljanje: Esc</span></p>
+    </section>
+
+    <!-- ===== TERMINAL ===== -->
+    <section id="terminal-sekcija" class="prozor">
+      <div class="prozor-naslov"><span class="tockice"><i></i><i></i><i></i></span> gost@josip-os: ~</div>
+      <div id="terminal" class="prozor-tijelo terminal" tabindex="0" aria-label="Interaktivni terminal">
+        <div id="izlaz" aria-live="polite"></div>
+        <form id="unos-forma" autocomplete="off">
+          <label for="unos" class="prompt">gost@josip-os:~$</label>
+          <input id="unos" type="text" spellcheck="false" autocapitalize="off" aria-label="Upiši naredbu" autofocus>
+        </form>
+      </div>
+      <p class="savjet">Upiši <code>help</code> za sve naredbe · <code>terminal veliki</code> · <code>font 18</code></p>
+    </section>
+
+    <section id="salabahter" class="prozor">
+      <div class="prozor-naslov"><span class="tockice"><i></i><i></i><i></i></span> šalabahter.md · klikni naredbu</div>
+      <div class="prozor-tijelo salabahter">
+        <p class="savjet-tekst legenda">Legenda: <b>stvarni zahtjev</b> = stranica stvarno šalje zahtjev (npr. /health, prognoza, DNS) · <b>simulacija</b> = naredbe se ponašaju kao na vježbama, ali rade u pregledniku, bez pravog Dockera.</p>
+        <div class="kategorija"><h3>🎓 Za profesora</h3><div class="cipovi"><button type="button" class="cip" data-naredba="profesor">profesor</button></div></div>
+        <div class="kategorija"><h3>👤 O meni</h3><div class="cipovi"><button type="button" class="cip" data-naredba="whoami">whoami</button><button type="button" class="cip" data-naredba="o_meni">o_meni</button><button type="button" class="cip" data-naredba="vjestine">vjestine</button><button type="button" class="cip" data-naredba="projekti">projekti</button><button type="button" class="cip" data-naredba="kontakt">kontakt</button><button type="button" class="cip" data-naredba="neofetch">neofetch</button></div></div>
+        <div class="kategorija"><h3>🎮 Igre</h3><div class="cipovi"><button type="button" class="cip" data-naredba="pool">pool</button><button type="button" class="cip" data-naredba="tetris">tetris</button><button type="button" class="cip" data-naredba="2048">2048</button><button type="button" class="cip" data-naredba="minolovac">minolovac</button><button type="button" class="cip" data-naredba="zmija">zmija</button><button type="button" class="cip" data-naredba="cetiri">cetiri</button><button type="button" class="cip" data-naredba="parovi">parovi</button><button type="button" class="cip" data-naredba="vjesala">vjesala</button><button type="button" class="cip" data-naredba="pong">pong</button><button type="button" class="cip" data-naredba="kviz">kviz</button></div></div>
+        <div class="kategorija"><h3>🛰️ Kako radi stranica · stvarni zahtjevi</h3><div class="cipovi"><button type="button" class="cip" data-naredba="put">put</button><button type="button" class="cip" data-naredba="slojevi">slojevi</button><button type="button" class="cip" data-naredba="kontejner">kontejner</button><button type="button" class="cip" data-naredba="cat README.md">cat README.md</button><button type="button" class="cip" data-naredba="ls /usr/share/nginx/html">ls /usr/share/nginx/html</button></div></div>
+        <div class="kategorija"><h3>🏛️ Gradovi · vrijeme je stvarni API</h3><div class="cipovi"><button type="button" class="cip" data-naredba="grad zagreb">grad zagreb</button><button type="button" class="cip" data-naredba="grad split">grad split</button><button type="button" class="cip" data-naredba="grad rijeka">grad rijeka</button><button type="button" class="cip" data-naredba="grad dubrovnik">grad dubrovnik</button><button type="button" class="cip" data-naredba="grad porec">grad porec</button><button type="button" class="cip" data-naredba="vrijeme split">vrijeme split</button></div></div>
+        <div class="kategorija"><h3>🐳 MMOS lab · simulacija</h3><div class="cipovi"><button type="button" class="cip" data-naredba="vjezbe">vjezbe</button><button type="button" class="cip" data-naredba="docker run hello-world">docker run hello-world</button><button type="button" class="cip" data-naredba="docker ps -a">docker ps -a</button><button type="button" class="cip" data-naredba="docker images">docker images</button><button type="button" class="cip" data-naredba="docker network ls">docker network ls</button><button type="button" class="cip" data-naredba="docker compose up -d">docker compose up -d</button><button type="button" class="cip" data-naredba="kubectl get pods">kubectl get pods</button></div></div>
+        <div class="kategorija"><h3>🖧 Mreže · točni kalkulatori, simulirane naredbe</h3><div class="cipovi"><button type="button" class="cip" data-naredba="subnet 10.0.5.42/24">subnet 10.0.5.42/24</button><button type="button" class="cip" data-naredba="ipv6 2001:0db8:0000::0001">ipv6 2001:0db8:0000::0001</button><button type="button" class="cip" data-naredba="privatna 172.20.1.1">privatna 172.20.1.1</button><button type="button" class="cip" data-naredba="nslookup www.google.com">nslookup www.google.com</button><button type="button" class="cip" data-naredba="ping 8.8.8.8">ping 8.8.8.8</button><button type="button" class="cip" data-naredba="ipconfig">ipconfig</button></div></div>
+        <div class="kategorija"><h3>🐧 Linux · virtualni datotečni sustav</h3><div class="cipovi"><button type="button" class="cip" data-naredba="ls -l">ls -l</button><button type="button" class="cip" data-naredba="tree">tree</button><button type="button" class="cip" data-naredba="cat gradovi.txt | sort | uniq -c">cat gradovi.txt | sort | uniq -c</button><button type="button" class="cip" data-naredba="find / -name &#x27;*.jos&#x27;">find / -name &#x27;*.jos&#x27;</button><button type="button" class="cip" data-naredba="ps aux">ps aux</button><button type="button" class="cip" data-naredba="cal">cal</button><button type="button" class="cip" data-naredba="man -k">man -k</button><button type="button" class="cip" data-naredba="cowsay Bok!">cowsay Bok!</button><button type="button" class="cip" data-naredba="fortune">fortune</button><button type="button" class="cip" data-naredba="sl">sl</button></div></div>
+        <div class="kategorija"><h3>🇭🇷 Jezik jski</h3><div class="cipovi"><button type="button" class="cip" data-naredba="jski">jski</button><button type="button" class="cip" data-naredba="jski pozdrav.jos">jski pozdrav.jos</button><button type="button" class="cip" data-naredba="jski dockerhub.jos">jski dockerhub.jos</button><button type="button" class="cip" data-naredba="jski podmreza.jos">jski podmreza.jos</button><button type="button" class="cip" data-naredba="jski kocka.jos">jski kocka.jos</button></div></div>
+        <div class="kategorija"><h3>🎨 Unutar jskija: crteži, vicevi, lijepe poruke</h3><div class="cipovi"><button type="button" class="cip cip-jski" data-naredba="upomoc" data-jski="1">upomoc</button><button type="button" class="cip cip-jski" data-naredba="nacrtaj srce od &quot;Josip&quot;" data-jski="1">nacrtaj srce od &quot;Josip&quot;</button><button type="button" class="cip cip-jski" data-naredba="nacrtaj kit" data-jski="1">nacrtaj kit</button><button type="button" class="cip cip-jski" data-naredba="nacrtaj jelka" data-jski="1">nacrtaj jelka</button><button type="button" class="cip cip-jski" data-naredba="nacrtaj mačka" data-jski="1">nacrtaj mačka</button><button type="button" class="cip cip-jski" data-naredba="nacrtaj natpis &quot;MMOS&quot;" data-jski="1">nacrtaj natpis &quot;MMOS&quot;</button><button type="button" class="cip cip-jski" data-naredba="nacrtaj popis" data-jski="1">nacrtaj popis</button><button type="button" class="cip cip-jski" data-naredba="vic" data-jski="1">vic</button><button type="button" class="cip cip-jski" data-naredba="uljepšaj" data-jski="1">uljepšaj</button><button type="button" class="cip cip-jski" data-naredba="čao" data-jski="1">čao</button></div></div>
+        <div class="kategorija"><h3>✨ Zabava</h3><div class="cipovi"><button type="button" class="cip" data-naredba="startx">startx</button><button type="button" class="cip" data-naredba="kava">kava</button><button type="button" class="cip" data-naredba="fjaka">fjaka</button><button type="button" class="cip" data-naredba="matrix">matrix</button><button type="button" class="cip" data-naredba="hack">hack</button><button type="button" class="cip" data-naredba="tema crt">tema crt</button><button type="button" class="cip" data-naredba="terminal puni">terminal puni</button><button type="button" class="cip" data-naredba="exit">exit</button></div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PODNOŽJE: podaci o kontejneru (generira Dockerfile pri izgradnji) ===== -->
+  <footer>
+    <div id="kontejner-info" class="kontejner-info">🐳 slika: učitavam podatke o izgradnji…</div>
+    <p>© <span id="godina"></span> Josip Vibovec · MMOS seminar 1 ·
+      <a href="index.html">početna</a> · <a href="o-meni.html">o_meni</a> · <a href="terminal.html">terminal</a> ·
+      <a href="projekti.html">projekti</a> · <a href="kontakt.html">kontakt</a> · <a href="humans.txt">humans.txt</a></p>
+  </footer>
+
+  <script src="js/pool.js" defer></script>
+  <script src="js/igre/okvir.js" defer></script>
+  <script src="js/igre/tetris.js" defer></script>
+  <script src="js/igre/igra2048.js" defer></script>
+  <script src="js/igre/minolovac.js" defer></script>
+  <script src="js/igre/zmija.js" defer></script>
+  <script src="js/igre/cetiri.js" defer></script>
+  <script src="js/igre/parovi.js" defer></script>
+  <script src="js/igre/vjesala.js" defer></script>
+  <script src="js/igre/pong.js" defer></script>
+  <script src="js/gradovi.js" defer></script>
+  <script src="js/lab/jezgra.js" defer></script>
+  <script src="js/lab/mreza.js" defer></script>
+  <script src="js/lab/linux.js" defer></script>
+  <script src="js/lab/docker.js" defer></script>
+  <script src="js/zabava.js" defer></script>
+  <script src="js/jski.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

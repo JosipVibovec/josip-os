@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- Josip OS · o meni · autor: Josip Vibovec · MMOS seminar 1 -->
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O meni · Josip OS</title>
+  <meta name="description" content="Tko je Josip Vibovec: studij, interesi i vještine.">
+  <meta name="author" content="Josip Vibovec">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Pregled poveznice na društvenim mrežama i u porukama (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Josip OS">
+  <meta property="og:title" content="O meni · Josip OS">
+  <meta property="og:description" content="Tko je Josip Vibovec: studij, interesi i vještine.">
+  <meta property="og:image" content="https://josip-os.onrender.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="hr_HR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-stranica="o-meni">
+  <!-- Animirana pozadinska scena: kontejneri koji plutaju po "oceanu" -->
+  <canvas id="scena" aria-hidden="true"></canvas>
+
+  <!-- ===== BOOT ZASLON (prikazuje se jednom po posjetu) ===== -->
+  <div id="boot" role="status" aria-live="polite">
+    <pre id="boot-log"></pre>
+    <button id="boot-skip" type="button">Preskoči ▸</button>
+  </div>
+
+  <header class="traka">
+    <a class="logo" href="index.html" title="Početna">◆ Josip&nbsp;OS</a>
+    <button id="hamburger" class="hamburger" type="button" aria-label="Izbornik" aria-expanded="false" aria-controls="glavni-izbornik"><span></span><span></span><span></span></button>
+    <nav id="glavni-izbornik" aria-label="Glavna navigacija">
+      <a href="index.html">početna</a>
+      <a href="o-meni.html">o_meni</a>
+      <a href="terminal.html">terminal</a>
+      <a href="projekti.html">projekti</a>
+      <a href="kontakt.html">kontakt</a>
+    </nav>
+    <button id="tema" type="button" title="Promijeni temu" aria-label="Promijeni temu">◐</button>
+  </header>
+
+  <main>
+    <section class="naslov-stranice">
+      <h1>~/o_meni</h1>
+      <p>Student, kontejnerizator i animator scena. Ovdje je sve o meni na jednom mjestu.</p>
+    </section>
+
+    <section id="o-meni" class="prozor">
+      <div class="prozor-naslov"><span class="tockice"><i></i><i></i><i></i></span> o_meni.txt</div>
+      <div class="prozor-tijelo dvostupac">
+        <div>
+          <p id="o-meni-tekst">Učitavam…</p>
+          <ul id="cinjenice" class="cinjenice"></ul>
+        </div>
+        <div>
+          <h3>Vještine</h3>
+          <ul id="vjestine" class="vjestine"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero-gumbi centrirano">
+      <a class="gumb" href="projekti.html">▸ pogledaj projekte</a>
+      <a class="gumb sekundarni" href="kontakt.html">javi mi se</a>
+    </section>
+  </main>
+
+  <!-- ===== PODNOŽJE: podaci o kontejneru (generira Dockerfile pri izgradnji) ===== -->
+  <footer>
+    <div id="kontejner-info" class="kontejner-info">🐳 slika: učitavam podatke o izgradnji…</div>
+    <p>© <span id="godina"></span> Josip Vibovec · MMOS seminar 1 ·
+      <a href="index.html">početna</a> · <a href="o-meni.html">o_meni</a> · <a href="terminal.html">terminal</a> ·
+      <a href="projekti.html">projekti</a> · <a href="kontakt.html">kontakt</a> · <a href="humans.txt">humans.txt</a></p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

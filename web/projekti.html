@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- Josip OS · projekti · autor: Josip Vibovec · MMOS seminar 1 -->
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projekti · Josip OS</title>
+  <meta name="description" content="Projekti Josipa Vibovca, proces objave Docker slike na cloud i igre po službenim pravilima.">
+  <meta name="author" content="Josip Vibovec">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Pregled poveznice na društvenim mrežama i u porukama (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Josip OS">
+  <meta property="og:title" content="Projekti · Josip OS">
+  <meta property="og:description" content="Projekti Josipa Vibovca, proces objave Docker slike na cloud i igre po službenim pravilima.">
+  <meta property="og:image" content="https://josip-os.onrender.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="hr_HR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-stranica="projekti">
+  <!-- Animirana pozadinska scena: kontejneri koji plutaju po "oceanu" -->
+  <canvas id="scena" aria-hidden="true"></canvas>
+
+  <!-- ===== BOOT ZASLON (prikazuje se jednom po posjetu) ===== -->
+  <div id="boot" role="status" aria-live="polite">
+    <pre id="boot-log"></pre>
+    <button id="boot-skip" type="button">Preskoči ▸</button>
+  </div>
+
+  <header class="traka">
+    <a class="logo" href="index.html" title="Početna">◆ Josip&nbsp;OS</a>
+    <button id="hamburger" class="hamburger" type="button" aria-label="Izbornik" aria-expanded="false" aria-controls="glavni-izbornik"><span></span><span></span><span></span></button>
+    <nav id="glavni-izbornik" aria-label="Glavna navigacija">
+      <a href="index.html">početna</a>
+      <a href="o-meni.html">o_meni</a>
+      <a href="terminal.html">terminal</a>
+      <a href="projekti.html">projekti</a>
+      <a href="kontakt.html">kontakt</a>
+    </nav>
+    <button id="tema" type="button" title="Promijeni temu" aria-label="Promijeni temu">◐</button>
+  </header>
+
+  <main>
+    <section class="naslov-stranice">
+      <h1>~/projekti</h1>
+      <p>Na čemu radim, kako je nastala ova stranica i čime se možeš zabaviti dok si ovdje.</p>
+    </section>
+
+    <section id="projekti">
+      <div id="projekti-mreza" class="mreza"></div>
+    </section>
+
+    <section id="proces" class="prozor">
+      <div class="prozor-naslov"><span class="tockice"><i></i><i></i><i></i></span> kako_je_nastala_ova_stranica.sh</div>
+      <div class="prozor-tijelo">
+        <p>Cijeli put od prve linije koda do javne adrese. Svaka nova verzija prolazi isti put.</p>
+        <ol class="proces">
+          <li><span class="proces-ikona">✍️</span><b>Kod</b><span>HTML, CSS i JavaScript bez biblioteka, sadržaj u <code>data/sadrzaj.json</code>.</span></li>
+          <li><span class="proces-ikona">📄</span><b>Dockerfile</b><span>nginx-unprivileged na Alpineu, LABEL-i, HEALTHCHECK, korisnik UID 101.</span></li>
+          <li><span class="proces-ikona">🔨</span><b>docker buildx</b><span>jedna naredba gradi sliku za <code>amd64</code> i <code>arm64</code>.</span></li>
+          <li><span class="proces-ikona">🐳</span><b>Docker Hub</b><span><a href="https://hub.docker.com/r/josipv19/josip-os" target="_blank" rel="noopener">josipv19/josip-os</a>, javno, s README-om i oznakama verzija.</span></li>
+          <li><span class="proces-ikona">☁️</span><b>Render</b><span>cloud povlači sliku i pokreće je: <a href="https://josip-os.onrender.com" target="_blank" rel="noopener">josip-os.onrender.com</a>.</span></li>
+          <li><span class="proces-ikona">🌐</span><b>Domena</b><span><code>josipvibovec.from.hr</code> je zatražena i čeka odobrenje CARNET-a. Aktivna adresa je <a href="https://josip-os.onrender.com">josip-os.onrender.com</a>.</span></li>
+        </ol>
+        <p class="savjet-tekst">Želiš to vidjeti animirano? <a href="terminal.html?naredba=put">Pokreni naredbu <code>put</code></a> ili pogledaj <a href="terminal.html?naredba=slojevi">slojeve slike</a>.</p>
+      </div>
+    </section>
+
+    <section id="igre">
+      <h2>~/igre</h2>
+      <div class="mreza">
+        <article class="kartica">
+          <div class="ikona">🎱</div><h3>8 ball pool</h3><p>Dva igrača, WPA pravila: razbijanje, otvoreni stol, faul, najava rupe za osmicu.</p>
+          <div class="kartica-dno"><button type="button" class="gumb" data-igra="pool">▸ igraj</button><code>pool</code></div>
+        </article>
+        <article class="kartica">
+          <div class="ikona">🧱</div><h3>Tetris</h3><p>Guideline pravila: 7-bag, SRS rotacija s pomacima, hold, T-spin, back-to-back.</p>
+          <div class="kartica-dno"><button type="button" class="gumb" data-igra="tetris">▸ igraj</button><code>tetris</code></div>
+        </article>
+        <article class="kartica">
+          <div class="ikona">🔢</div><h3>2048</h3><p>Klasična pravila spajanja: svaka pločica se spaja najviše jednom po potezu.</p>
+          <div class="kartica-dno"><button type="button" class="gumb" data-igra="2048">▸ igraj</button><code>2048</code></div>
+        </article>
+        <article class="kartica">
+          <div class="ikona">💣</div><h3>Minolovac</h3><p>Tri Windows težine, prvi klik uvijek siguran, otvaranje brojem (chording).</p>
+          <div class="kartica-dno"><button type="button" class="gumb" data-igra="minolovac">▸ igraj</button><code>minolovac</code></div>
+        </article>
+        <article class="kartica">
+          <div class="ikona">🐍</div><h3>Zmija</h3><p>Klasični Snake: zid i vlastiti rep završavaju igru, brzina raste s duljinom.</p>
+          <div class="kartica-dno"><button type="button" class="gumb" data-igra="zmija">▸ igraj</button><code>zmija</code></div>
+        </article>
+        <article class="kartica">
+          <div class="ikona">🔴</div><h3>Četiri u nizu</h3><p>7 × 6 ploča, žetoni padaju na dno; četiri u nizu vodoravno, okomito ili dijagonalno. Protiv računala (minimax) ili za dvoje.</p>
+          <div class="kartica-dno"><button type="button" class="gumb" data-igra="cetiri">▸ igraj</button><code>cetiri</code></div>
+        </article>
+        <article class="kartica">
+          <div class="ikona">🃏</div><h3>Parovi</h3><p>16 karata, 8 parova: okreni dvije, zapamti gdje su. Cilj je što manje poteza (najmanje 8).</p>
+          <div class="kartica-dno"><button type="button" class="gumb" data-igra="parovi">▸ igraj</button><code>parovi</code></div>
+        </article>
+        <article class="kartica">
+          <div class="ikona">🪢</div><h3>Vješala</h3><p>Pogodi pojam iz MMOS-a ili hrvatski grad slovo po slovo prije šeste pogreške.</p>
+          <div class="kartica-dno"><button type="button" class="gumb" data-igra="vjesala">▸ igraj</button><code>vjesala</code></div>
+        </article>
+        <article class="kartica">
+          <div class="ikona">🏓</div><h3>Pong</h3><p>Klasik iz 1972.: odbijaj lopticu, kut ovisi o mjestu udarca, prvi do 11 bodova.</p>
+          <div class="kartica-dno"><button type="button" class="gumb" data-igra="pong">▸ igraj</button><code>pong</code></div>
+        </article>
+        <article class="kartica">
+          <div class="ikona">🎓</div><h3>MMOS kviz</h3><p>10 nasumičnih pitanja iz vježbi 02–09 s objašnjenjima i ocjenom.</p>
+          <div class="kartica-dno"><button type="button" class="gumb" data-igra="kviz">▸ igraj</button><code>kviz</code></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PODNOŽJE: podaci o kontejneru (generira Dockerfile pri izgradnji) ===== -->
+  <footer>
+    <div id="kontejner-info" class="kontejner-info">🐳 slika: učitavam podatke o izgradnji…</div>
+    <p>© <span id="godina"></span> Josip Vibovec · MMOS seminar 1 ·
+      <a href="index.html">početna</a> · <a href="o-meni.html">o_meni</a> · <a href="terminal.html">terminal</a> ·
+      <a href="projekti.html">projekti</a> · <a href="kontakt.html">kontakt</a> · <a href="humans.txt">humans.txt</a></p>
+  </footer>
+
+  <script src="js/pool.js" defer></script>
+  <script src="js/igre/okvir.js" defer></script>
+  <script src="js/igre/tetris.js" defer></script>
+  <script src="js/igre/igra2048.js" defer></script>
+  <script src="js/igre/minolovac.js" defer></script>
+  <script src="js/igre/zmija.js" defer></script>
+  <script src="js/igre/cetiri.js" defer></script>
+  <script src="js/igre/parovi.js" defer></script>
+  <script src="js/igre/vjesala.js" defer></script>
+  <script src="js/igre/pong.js" defer></script>
+  <script src="js/zabava.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

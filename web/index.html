@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- Josip OS · početna (pregled stranice) · autor: Josip Vibovec · MMOS seminar 1 -->
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Josip OS · Josip Vibovec</title>
+  <meta name="description" content="Josip OS – interaktivna osobna stranica Josipa Vibovca u obliku malog operacijskog sustava. Pokrenuta iz Docker kontejnera.">
+  <meta name="author" content="Josip Vibovec">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Pregled poveznice na društvenim mrežama i u porukama (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Josip OS">
+  <meta property="og:title" content="Josip OS · Josip Vibovec">
+  <meta property="og:description" content="Josip OS – interaktivna osobna stranica Josipa Vibovca u obliku malog operacijskog sustava. Pokrenuta iz Docker kontejnera.">
+  <meta property="og:image" content="https://josip-os.onrender.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="hr_HR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-stranica="index">
+  <!-- Animirana pozadinska scena: kontejneri koji plutaju po "oceanu" -->
+  <canvas id="scena" aria-hidden="true"></canvas>
+
+  <!-- ===== BOOT ZASLON (prikazuje se jednom po posjetu) ===== -->
+  <div id="boot" role="status" aria-live="polite">
+    <pre id="boot-log"></pre>
+    <button id="boot-skip" type="button">Preskoči ▸</button>
+  </div>
+
+  <header class="traka">
+    <a class="logo" href="index.html" title="Početna">◆ Josip&nbsp;OS</a>
+    <button id="hamburger" class="hamburger" type="button" aria-label="Izbornik" aria-expanded="false" aria-controls="glavni-izbornik"><span></span><span></span><span></span></button>
+    <nav id="glavni-izbornik" aria-label="Glavna navigacija">
+      <a href="index.html">početna</a>
+      <a href="o-meni.html">o_meni</a>
+      <a href="terminal.html">terminal</a>
+      <a href="projekti.html">projekti</a>
+      <a href="kontakt.html">kontakt</a>
+    </nav>
+    <button id="tema" type="button" title="Promijeni temu" aria-label="Promijeni temu">◐</button>
+  </header>
+
+  <main>
+    <!-- ===== HERO + POTPIS ===== -->
+    <section class="hero">
+      <p class="mali">pozdrav, svijete — ovo je</p>
+      <h1>Josip <span class="naglasak">Vibovec</span></h1>
+      <p class="podnaslov" id="rotator">student · kontejnerizator · animator scena</p>
+
+      <!-- Ručno nacrtan potpis koji se "ispisuje" (SVG stroke animacija) -->
+      <svg class="potpis" viewBox="0 0 420 120" role="img" aria-label="Potpis: Josip">
+        <path pathLength="1" d="M40 30 C 60 20, 70 25, 62 60 C 56 92, 30 98, 22 80
+                 M 92 62 C 80 60, 76 84, 92 86 C 108 88, 112 62, 92 62
+                 M 140 60 C 120 56, 122 72, 136 74 C 150 76, 150 92, 124 90
+                 M 166 62 L 162 90 M 168 44 l 1 2
+                 M 190 62 L 182 112 M 190 70 C 196 56, 224 58, 218 76 C 212 92, 192 90, 188 82
+                 M 230 86 C 270 80, 330 64, 390 70"/>
+      </svg>
+
+      <div class="hero-gumbi">
+        <a class="gumb" href="terminal.html">▸ otvori terminal</a>
+        <a class="gumb sekundarni" href="o-meni.html">tko sam ja?</a>
+        <a class="gumb sekundarni" href="terminal.html?naredba=profesor">🎓 obilazak projekta</a>
+      </div>
+    </section>
+
+    <!-- ===== ŠTO SVE IMA NA OVOJ STRANICI ===== -->
+    <section id="istrazi">
+      <h2>~/što_ovdje_ima</h2>
+      <p class="uvod">Ovo je moja osobna stranica, ali složena kao mali operacijski sustav koji radi iz jednog Docker kontejnera u oblaku.
+      Evo što sve možeš:</p>
+      <ul class="brojke">
+        <li><b>5</b> stranica</li><li><b>100+</b> naredbi u terminalu</li><li><b>9</b> igara + kviz</li>
+        <li><b>13</b> gradova u ASCII-ju</li><li><b>2</b> arhitekture slike</li><li><b>1</b> vlastiti programski jezik</li>
+      </ul>
+      <div class="mreza">
+        <a class="kartica kartica-poveznica" href="o-meni.html">
+          <div class="ikona">👤</div><h3>O meni</h3>
+          <p>Tko sam, što studiram, čime se bavim i koje su mi vještine.</p>
+          <div class="oznake"><span>MMOS</span><span>RAN</span><span>vještine</span></div>
+        </a>
+        <a class="kartica kartica-poveznica" href="terminal.html">
+          <div class="ikona">⌨️</div><h3>Terminal</h3>
+          <p>Srce stranice: terminal u pregledniku s više od 100 naredbi (Linux s cijevima, Docker, mreže) i šalabahterom za klikanje.</p>
+          <div class="oznake"><span>help</span><span>startx</span><span>tema crt</span></div>
+        </a>
+        <a class="kartica kartica-poveznica" href="terminal.html?naredba=vjezbe">
+          <div class="ikona">🐳</div><h3>MMOS lab</h3>
+          <p>Naredbe s vježbi 02–09: Docker, volumeni, mreže, compose, swarm, Kubernetes i kalkulatori podmreža.</p>
+          <div class="oznake"><span>docker</span><span>subnet</span><span>kubectl</span></div>
+        </a>
+        <a class="kartica kartica-poveznica" href="terminal.html?naredba=jski">
+          <div class="ikona">🇭🇷</div><h3>Jezik jski</h3>
+          <p>Vlastiti mali programski jezik (naredba <code>jski</code>) s hrvatskim naredbama, crtežima od riječi, vicevima i porukama koje uljepšaju dan.</p>
+          <div class="oznake"><span>jski</span><span>nacrtaj</span><span>vic</span></div>
+        </a>
+        <a class="kartica kartica-poveznica" href="terminal.html?naredba=put">
+          <div class="ikona">🛰️</div><h3>Kako radi ova stranica?</h3>
+          <p>Animacija puta tvog zahtjeva: preglednik → DNS → cloud → Docker kontejner → nginx, sa stvarnim mjerenjem.</p>
+          <div class="oznake"><span>DNS</span><span>HTTPS</span><span>nginx</span></div>
+        </a>
+        <a class="kartica kartica-poveznica" href="projekti.html#igre">
+          <div class="ikona">🎮</div><h3>Igre i kviz</h3>
+          <p>9 igara po službenim pravilima: pool, Tetris, 2048, Minolovac, Zmija, Četiri u nizu, Parovi, Vješala i Pong, plus MMOS kviz.</p>
+          <div class="oznake"><span>pool</span><span>tetris</span><span>kviz</span></div>
+        </a>
+        <a class="kartica kartica-poveznica" href="projekti.html">
+          <div class="ikona">🗂️</div><h3>Projekti</h3>
+          <p>Na čemu radim i kako je ova slika putovala od Dockerfilea do Docker Huba, clouda i domene.</p>
+          <div class="oznake"><span>Docker Hub</span><span>Render</span><span>from.hr</span></div>
+        </a>
+        <a class="kartica kartica-poveznica" href="kontakt.html">
+          <div class="ikona">✉️</div><h3>Kontakt</h3>
+          <p>E-mail skriven od botova i obrazac koji ti priprema poruku u tvom programu za e-poštu.</p>
+          <div class="oznake"><span>e-mail</span><span>poveznice</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="multimedija" class="prozor">
+      <div class="prozor-naslov"><span class="tockice"><i></i><i></i><i></i></span> multimedija</div>
+      <div class="prozor-tijelo dvostupac">
+        <div>
+          <h3>Zvuk pokretanja sustava</h3>
+          <p>Mali "boot" zvuk složen u stvarnom vremenu (Web Audio API), bez ijedne audio datoteke.</p>
+          <button id="zvuk" class="gumb" type="button">♪ pusti zvuk</button>
+        </div>
+        <div>
+          <h3>Animacija</h3>
+          <p>Pozadina je živa scena na <code>&lt;canvas&gt;</code> elementu: kontejneri plutaju, a miš stvara valove. Kao malo podsjećanje da je i ova stranica jedan kontejner.</p>
+          <button id="pauza" class="gumb sekundarni" type="button">❚❚ pauziraj scenu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PODNOŽJE: podaci o kontejneru (generira Dockerfile pri izgradnji) ===== -->
+  <footer>
+    <div id="kontejner-info" class="kontejner-info">🐳 slika: učitavam podatke o izgradnji…</div>
+    <p>© <span id="godina"></span> Josip Vibovec · MMOS seminar 1 ·
+      <a href="index.html">početna</a> · <a href="o-meni.html">o_meni</a> · <a href="terminal.html">terminal</a> ·
+      <a href="projekti.html">projekti</a> · <a href="kontakt.html">kontakt</a> · <a href="humans.txt">humans.txt</a></p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Josip OS · kontakt · autor: Josip Vibovec · MMOS seminar 1 -->
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt · Josip OS</title>
+  <meta name="description" content="Kontakt: Josip Vibovec.">
+  <meta name="author" content="Josip Vibovec">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Pregled poveznice na društvenim mrežama i u porukama (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Josip OS">
+  <meta property="og:title" content="Kontakt · Josip OS">
+  <meta property="og:description" content="Kontakt: Josip Vibovec.">
+  <meta property="og:image" content="https://josip-os.onrender.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="hr_HR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-stranica="kontakt">
+  <!-- Animirana pozadinska scena: kontejneri koji plutaju po "oceanu" -->
+  <canvas id="scena" aria-hidden="true"></canvas>
+
+  <!-- ===== BOOT ZASLON (prikazuje se jednom po posjetu) ===== -->
+  <div id="boot" role="status" aria-live="polite">
+    <pre id="boot-log"></pre>
+    <button id="boot-skip" type="button">Preskoči ▸</button>
+  </div>
+
+  <header class="traka">
+    <a class="logo" href="index.html" title="Početna">◆ Josip&nbsp;OS</a>
+    <button id="hamburger" class="hamburger" type="button" aria-label="Izbornik" aria-expanded="false" aria-controls="glavni-izbornik"><span></span><span></span><span></span></button>
+    <nav id="glavni-izbornik" aria-label="Glavna navigacija">
+      <a href="index.html">početna</a>
+      <a href="o-meni.html">o_meni</a>
+      <a href="terminal.html">terminal</a>
+      <a href="projekti.html">projekti</a>
+      <a href="kontakt.html">kontakt</a>
+    </nav>
+    <button id="tema" type="button" title="Promijeni temu" aria-label="Promijeni temu">◐</button>
+  </header>
+
+  <main>
+    <section class="naslov-stranice">
+      <h1>~/kontakt</h1>
+      <p>Pitanje o seminaru, ideja za novu naredbu ili samo pozdrav? Javi se.</p>
+    </section>
+
+    <section id="kontakt" class="prozor">
+      <div class="prozor-naslov"><span class="tockice"><i></i><i></i><i></i></span> kontakt</div>
+      <div class="prozor-tijelo dvostupac">
+        <div>
+          <h3>E-mail</h3>
+          <p>Adresa je maskirana od botova (u izvornom kodu je obrnuta i kodirana u Base64). Klikni da je otkriješ:</p>
+          <button id="email-gumb" class="gumb" type="button">✉ otkrij e-mail</button>
+          <p id="email-mjesto" class="email"></p>
+          <h3>Poveznice</h3>
+          <ul id="poveznice" class="poveznice"></ul>
+        </div>
+        <form id="poruka-forma" class="poruka-forma">
+          <h3>Napiši poruku</h3>
+          <label>Tvoje ime<input name="ime" required maxlength="80" autocomplete="name"></label>
+          <label>Tema<input name="tema" required maxlength="120" placeholder="npr. Pitanje o seminaru"></label>
+          <label>Poruka<textarea name="poruka" required rows="5" maxlength="2000"></textarea></label>
+          <button class="gumb" type="submit">▸ pripremi e-mail</button>
+          <p class="savjet-tekst">Stranica nema poslužiteljski dio i ništa ne sprema: gumb otvara tvoj program za e-poštu s već upisanom porukom.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="o-stranici" class="prozor">
+      <div class="prozor-naslov"><span class="tockice"><i></i><i></i><i></i></span> o_ovoj_stranici.txt</div>
+      <div class="prozor-tijelo">
+        <ul class="cinjenice">
+          <li>Statička stranica u Docker slici <a href="https://hub.docker.com/r/josipv19/josip-os" target="_blank" rel="noopener">josipv19/josip-os</a>, poslužuje je nginx.</li>
+          <li>Dokumentacija slike: <a href="README.md">README.md</a> (nalazi se i unutar slike).</li>
+          <li>Tko je i čime napravio stranicu: <a href="humans.txt">humans.txt</a>.</li>
+          <li>Bez kolačića i bez praćenja: postavke (tema, rekordi) ostaju samo u tvom pregledniku.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PODNOŽJE: podaci o kontejneru (generira Dockerfile pri izgradnji) ===== -->
+  <footer>
+    <div id="kontejner-info" class="kontejner-info">🐳 slika: učitavam podatke o izgradnji…</div>
+    <p>© <span id="godina"></span> Josip Vibovec · MMOS seminar 1 ·
+      <a href="index.html">početna</a> · <a href="o-meni.html">o_meni</a> · <a href="terminal.html">terminal</a> ·
+      <a href="projekti.html">projekti</a> · <a href="kontakt.html">kontakt</a> · <a href="humans.txt">humans.txt</a></p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

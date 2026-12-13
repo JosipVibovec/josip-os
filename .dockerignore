@@ -1,0 +1,11 @@
+# Datoteke koje ne trebaju u kontekstu izgradnje slike
+.git
+.gitignore
+*.md
+!README.md
+*.zip
+.DS_Store
+Thumbs.db
+slike/
+*.docx
+*.pdf

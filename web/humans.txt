@@ -1,0 +1,13 @@
+/* TEAM */
+  Autor: Josip Vibovec
+  Uloga: student, autor stranice i Docker slike
+  Lokacija: Hrvatska
+
+/* THANKS */
+  Profesoru i asistentima kolegija MMOS
+  Svima koji su upisali "help" u terminal
+
+/* SITE */
+  Jezik: hrvatski
+  Tehnologije: HTML5, CSS3, JavaScript, nginx, Docker
+  Poslužitelj: nginx-unprivileged (Alpine Linux)
