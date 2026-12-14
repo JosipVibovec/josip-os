@@ -29,7 +29,7 @@ const Zabava = (() => {
       ? `${host} je lokalna adresa: DNS nije potreban, zahtjev ide ravno na port računala.`
       : naRenderu
         ? `Resolver pita DNS za ${location.hostname} i dobiva IP adresu Renderovog rubnog poslužitelja.`
-        : `Resolver pita DNS za ${location.hostname}. Registar .hr upućuje na Cloudflareove nameservere, a oni vraćaju CNAME → josip-os.onrender.com → IP adresu Rendera.`;
+        : `Resolver pita DNS za ${location.hostname}. Registar .hr upućuje na Cloudflareove nameservere, a oni vraćaju ${/^www\./.test(location.hostname) ? "CNAME → josip-os.onrender.com → IP adresu Rendera" : "A zapis 216.24.57.1, IP adresu Rendera"}.`;
     return [
       { cvor: 0, smjer: 1, naslov: "1 · Preglednik", tekst: `Upisao si ${location.protocol}//${host}. Preglednik priprema HTTP GET zahtjev.` },
       { cvor: 1, smjer: 1, naslov: "2 · DNS", tekst: dns + " (DNS radi na portu 53.)" },

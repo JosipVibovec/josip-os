@@ -78,8 +78,16 @@
       "url": "https://hub.docker.com/r/josipv19/josip-os"
     },
     {
+      "naziv": "Josip OS (josipvibovec.from.hr)",
+      "url": "https://josipvibovec.from.hr"
+    },
+    {
       "naziv": "Josip OS na cloudu (Render)",
       "url": "https://josip-os.onrender.com"
+    },
+    {
+      "naziv": "Izvorni kod (GitHub)",
+      "url": "https://github.com/JosipVibovec/josip-os"
     }
   ]
 }

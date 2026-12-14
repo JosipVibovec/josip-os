@@ -12,14 +12,15 @@
 | **Korisnik u kontejneru** | `nginx` (UID 101), nije root |
 | **Health check** | `GET /health` → `200 OK` |
 | **Arhitekture** | `linux/amd64`, `linux/arm64` |
-| **Javna stranica** | https://josip-os.onrender.com (besplatni plan: prvo otvaranje nakon mirovanja traje do ~50 s). Domena `josipvibovec.from.hr` je zatražena i čeka odobrenje. |
+| **Javna stranica** | https://josipvibovec.from.hr i https://josip-os.onrender.com (besplatni plan: prvo otvaranje nakon mirovanja traje do ~50 s) |
+| **Izvorni kod** | https://github.com/JosipVibovec/josip-os |
 
 ---
 
 ## Brzo pokretanje
 
 ```powershell
-docker run -d -p 8080:8080 --name josip-os josipv19/josip-os:1.8.3
+docker run -d -p 8080:8080 --name josip-os josipv19/josip-os:1.8.4
 ```
 
 Otvori **http://localhost:8080** u pregledniku.
@@ -34,7 +35,8 @@ docker stop josip-os; docker rm josip-os
 
 | Oznaka | Opis |
 |---|---|
-| `1.8.3` | Fiksna verzija predana za seminar (preporučeno): nginx šalje tekst kao UTF-8 (hrvatski znakovi u `humans.txt`), `README.md` i `LICENSE` otvaraju se u pregledniku, slika za pregled poveznice (`og.png`) s nazivom jski |
+| `1.8.4` | Fiksna verzija predana za seminar (preporučeno): domena josipvibovec.from.hr na stranici i u naredbi `put`, poveznice na domenu i GitHub na stranici kontakt |
+| `1.8.3` | nginx šalje tekst kao UTF-8 (hrvatski znakovi u `humans.txt`), `README.md` i `LICENSE` otvaraju se u pregledniku, slika za pregled poveznice (`og.png`) s nazivom jski |
 | `1.8.2` | Jezik se svugdje zove kratko **jski** (terminal, stranice, šalabahter, dokumentacija), tumač je u `js/jski.js` |
 | `1.8.1` | LICENSE u slici (`/LICENSE`), usklađen izvorni paket, sigurnija uputa za promjenu korisničkog imena |
 | `1.8.0` | Dorade nakon pregleda – oznaka izgradnje umjesto „ID kontejnera”, HTTP provjera umjesto „healthy”, `slojevi` prikazuje obje faze, oznake *simulacija* / *stvarni zahtjev*, gumb za obilazak, datum izgradnje u RFC 3339, datoteka LICENSE |
@@ -132,18 +134,18 @@ curl.exe http://localhost:8080/health                          # OK
 
 ```powershell
 $datum = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")   # RFC 3339
-docker build --build-arg VERSION=1.8.3 --build-arg BUILD_DATE=$datum -t josipv19/josip-os:1.8.3 .
+docker build --build-arg VERSION=1.8.4 --build-arg BUILD_DATE=$datum -t josipv19/josip-os:1.8.4 .
 ```
 
 Za više arhitektura odjednom (`amd64` i `arm64`) i objavu na Docker Hub:
 
 ```powershell
-docker buildx build --platform linux/amd64,linux/arm64 --build-arg VERSION=1.8.3 --build-arg BUILD_DATE=$datum -t josipv19/josip-os:1.8.3 -t josipv19/josip-os:latest --push .
+docker buildx build --platform linux/amd64,linux/arm64 --build-arg VERSION=1.8.4 --build-arg BUILD_DATE=$datum -t josipv19/josip-os:1.8.4 -t josipv19/josip-os:latest --push .
 ```
 
 ## Promjena sadržaja
 
-Sav osobni tekst nalazi se u `web/data/sadrzaj.json`. Nakon izmjene ponovno izgradi sliku s novom verzijom (npr. `1.8.4`).
+Sav osobni tekst nalazi se u `web/data/sadrzaj.json`. Nakon izmjene ponovno izgradi sliku s novom verzijom (npr. `1.8.5`).
 
 Maskirani e-mail se generira ovako:
 
@@ -154,7 +156,7 @@ $t = "ime.prezime@domena.hr"; [Convert]::ToBase64String([Text.Encoding]::UTF8.Ge
 ## Metapodaci slike
 
 ```powershell
-docker image inspect josipv19/josip-os:1.8.3 --format "{{json .Config.Labels}}"
+docker image inspect josipv19/josip-os:1.8.4 --format "{{json .Config.Labels}}"
 ```
 
 ## Licenca

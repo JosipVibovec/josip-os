@@ -9,8 +9,8 @@
 #            korisnik na portu 8080.
 #
 #  Izgradnja (PowerShell, jedan redak):
-#    docker build --build-arg VERSION=1.8.3 --build-arg BUILD_DATE=2026-12-13T18:00:00Z -t josipv19/josip-os:1.8.3 .
-#  Pokretanje: docker run -d -p 8080:8080 --name josip-os josipv19/josip-os:1.8.3
+#    docker build --build-arg VERSION=1.8.4 --build-arg BUILD_DATE=2026-12-13T18:00:00Z -t josipv19/josip-os:1.8.4 .
+#  Pokretanje: docker run -d -p 8080:8080 --name josip-os josipv19/josip-os:1.8.4
 #
 #  Višefazna izgradnja (multi-stage build):
 #    faza 1 "minifikacija" – Node.js + esbuild smanjuju JavaScript i CSS
@@ -53,12 +53,12 @@ FROM nginxinc/nginx-unprivileged:stable-alpine
 # (docker build --build-arg ...). Ovdje imaju zadane vrijednosti.
 # BUILD_DATE se zadaje u obliku RFC 3339 (datum i vrijeme u UTC-u),
 # npr. 2026-12-13T18:00:00Z, kako to traži OCI oznaka "created".
-ARG VERSION=1.8.3
+ARG VERSION=1.8.4
 ARG BUILD_DATE=nepoznato
 
 # LABEL dodaje metapodatke u sliku. Koristimo standardne OCI oznake
 # (org.opencontainers.image.*) koje čitaju Docker Hub i drugi alati.
-# Vidljive su naredbom: docker image inspect josipv19/josip-os:1.8.3
+# Vidljive su naredbom: docker image inspect josipv19/josip-os:1.8.4
 LABEL org.opencontainers.image.title="Josip OS" \
       org.opencontainers.image.description="Interaktivna osobna stranica Josipa Vibovca u obliku mini operacijskog sustava, posluzena nginxom." \
       org.opencontainers.image.authors="Josip Vibovec" \
