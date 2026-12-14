@@ -20,7 +20,7 @@
 ## Brzo pokretanje
 
 ```powershell
-docker run -d -p 8080:8080 --name josip-os josipv19/josip-os:1.8.4
+docker run -d -p 8080:8080 --name josip-os josipv19/josip-os:1.8.5
 ```
 
 Otvori **http://localhost:8080** u pregledniku.
@@ -35,7 +35,8 @@ docker stop josip-os; docker rm josip-os
 
 | Oznaka | Opis |
 |---|---|
-| `1.8.4` | Fiksna verzija predana za seminar (preporučeno): domena josipvibovec.from.hr na stranici i u naredbi `put`, poveznice na domenu i GitHub na stranici kontakt |
+| `1.8.5` | Fiksna verzija (preporučeno): prva verzija koju je izgradio i objavio **CI/CD** (GitHub Actions); u slici su oznake `source` i `revision` (Git commit), a `build-info.json` ima polje `commit` |
+| `1.8.4` | Domena josipvibovec.from.hr na stranici i u naredbi `put`, poveznice na domenu i GitHub na stranici kontakt |
 | `1.8.3` | nginx šalje tekst kao UTF-8 (hrvatski znakovi u `humans.txt`), `README.md` i `LICENSE` otvaraju se u pregledniku, slika za pregled poveznice (`og.png`) s nazivom jski |
 | `1.8.2` | Jezik se svugdje zove kratko **jski** (terminal, stranice, šalabahter, dokumentacija), tumač je u `js/jski.js` |
 | `1.8.1` | LICENSE u slici (`/LICENSE`), usklađen izvorni paket, sigurnija uputa za promjenu korisničkog imena |
@@ -134,18 +135,18 @@ curl.exe http://localhost:8080/health                          # OK
 
 ```powershell
 $datum = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")   # RFC 3339
-docker build --build-arg VERSION=1.8.4 --build-arg BUILD_DATE=$datum -t josipv19/josip-os:1.8.4 .
+docker build --build-arg VERSION=1.8.5 --build-arg BUILD_DATE=$datum -t josipv19/josip-os:1.8.5 .
 ```
 
 Za više arhitektura odjednom (`amd64` i `arm64`) i objavu na Docker Hub:
 
 ```powershell
-docker buildx build --platform linux/amd64,linux/arm64 --build-arg VERSION=1.8.4 --build-arg BUILD_DATE=$datum -t josipv19/josip-os:1.8.4 -t josipv19/josip-os:latest --push .
+docker buildx build --platform linux/amd64,linux/arm64 --build-arg VERSION=1.8.5 --build-arg BUILD_DATE=$datum -t josipv19/josip-os:1.8.5 -t josipv19/josip-os:latest --push .
 ```
 
 ## Promjena sadržaja
 
-Sav osobni tekst nalazi se u `web/data/sadrzaj.json`. Nakon izmjene ponovno izgradi sliku s novom verzijom (npr. `1.8.5`).
+Sav osobni tekst nalazi se u `web/data/sadrzaj.json`. Nakon izmjene ponovno izgradi sliku s novom verzijom (npr. `1.8.6`) ili je prepusti CI/CD-u (vidi niže).
 
 Maskirani e-mail se generira ovako:
 
@@ -153,10 +154,21 @@ Maskirani e-mail se generira ovako:
 $t = "ime.prezime@domena.hr"; [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(-join $t[($t.Length-1)..0]))
 ```
 
+## CI/CD (GitHub Actions)
+
+Izvorni kod je na GitHubu, a datoteka `.github/workflows/docker.yml` automatski gradi i objavljuje sliku:
+
+| Događaj | Što se dogodi |
+|---|---|
+| `git push` na `main` ili pull request | izgradnja slike i test kontejnera (`/health`, `build-info.json`, korisnik `nginx`, stranica 404) – ništa se ne objavljuje |
+| `git tag v1.8.6` + `git push origin v1.8.6` | sve gore + izgradnja za `amd64` i `arm64`, objava oznaka `1.8.6` i `latest` na Docker Hub, ažuriranje ovog README-a, pokretanje nove verzije na Renderu i provjera javne stranice |
+
+Oznaka (`v1.8.6`) mora odgovarati `ARG VERSION` u Dockerfileu, inače se objava zaustavlja. Pristupni podaci nisu u kodu nego u GitHub tajnama `DOCKERHUB_TOKEN` i `RENDER_DEPLOY_HOOK`.
+
 ## Metapodaci slike
 
 ```powershell
-docker image inspect josipv19/josip-os:1.8.4 --format "{{json .Config.Labels}}"
+docker image inspect josipv19/josip-os:1.8.5 --format "{{json .Config.Labels}}"
 ```
 
 ## Licenca

@@ -9,8 +9,8 @@
 #            korisnik na portu 8080.
 #
 #  Izgradnja (PowerShell, jedan redak):
-#    docker build --build-arg VERSION=1.8.4 --build-arg BUILD_DATE=2026-12-13T18:00:00Z -t josipv19/josip-os:1.8.4 .
-#  Pokretanje: docker run -d -p 8080:8080 --name josip-os josipv19/josip-os:1.8.4
+#    docker build --build-arg VERSION=1.8.5 --build-arg BUILD_DATE=2026-12-13T18:00:00Z -t josipv19/josip-os:1.8.5 .
+#  Pokretanje: docker run -d -p 8080:8080 --name josip-os josipv19/josip-os:1.8.5
 #
 #  Višefazna izgradnja (multi-stage build):
 #    faza 1 "minifikacija" – Node.js + esbuild smanjuju JavaScript i CSS
@@ -53,18 +53,23 @@ FROM nginxinc/nginx-unprivileged:stable-alpine
 # (docker build --build-arg ...). Ovdje imaju zadane vrijednosti.
 # BUILD_DATE se zadaje u obliku RFC 3339 (datum i vrijeme u UTC-u),
 # npr. 2026-12-13T18:00:00Z, kako to traži OCI oznaka "created".
-ARG VERSION=1.8.4
+ARG VERSION=1.8.5
 ARG BUILD_DATE=nepoznato
+# VCS_REF je Git commit iz kojeg je slika izgrađena. GitHub Actions ga
+# zadaje automatski (github.sha), a pri ručnoj izgradnji ostaje "lokalno".
+ARG VCS_REF=lokalno
 
 # LABEL dodaje metapodatke u sliku. Koristimo standardne OCI oznake
 # (org.opencontainers.image.*) koje čitaju Docker Hub i drugi alati.
-# Vidljive su naredbom: docker image inspect josipv19/josip-os:1.8.4
+# Vidljive su naredbom: docker image inspect josipv19/josip-os:1.8.5
 LABEL org.opencontainers.image.title="Josip OS" \
       org.opencontainers.image.description="Interaktivna osobna stranica Josipa Vibovca u obliku mini operacijskog sustava, posluzena nginxom." \
       org.opencontainers.image.authors="Josip Vibovec" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.url="https://hub.docker.com/r/josipv19/josip-os" \
+      org.opencontainers.image.source="https://github.com/JosipVibovec/josip-os" \
+      org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.licenses="MIT"
 
 # USER mijenja korisnika za sljedeće naredbe. Bazna slika radi kao
@@ -78,10 +83,11 @@ USER root
 #    i u terminalu (naredbe "kontejner" i "docker ps"). Tako stranica
 #    "zna" iz koje je verzije slike pokrenuta. Polje "id" je nasumična
 #    OZNAKA IZGRADNJE: ista je za sve kontejnere iz iste slike, pa to
-#    nije Docker ID kontejnera.
+#    nije Docker ID kontejnera. Polje "commit" je skraćeni Git commit
+#    (7 znakova) iz kojeg je slika izgrađena.
 RUN rm -f /etc/nginx/conf.d/default.conf /usr/share/nginx/html/* \
- && printf '{"slika":"josipv19/josip-os","verzija":"%s","izgradeno":"%s","id":"%s"}\n' \
-      "${VERSION}" "${BUILD_DATE}" "$(head -c 6 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
+ && printf '{"slika":"josipv19/josip-os","verzija":"%s","izgradeno":"%s","id":"%s","commit":"%.7s"}\n' \
+      "${VERSION}" "${BUILD_DATE}" "$(head -c 6 /dev/urandom | od -An -tx1 | tr -d ' \n')" "${VCS_REF}" \
       > /usr/share/nginx/html/build-info.json \
  && chown 101:101 /usr/share/nginx/html/build-info.json
 

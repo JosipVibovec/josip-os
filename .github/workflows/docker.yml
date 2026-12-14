@@ -1,0 +1,150 @@
+# =====================================================================
+#  Josip OS – CI/CD (GitHub Actions)
+#  Autor: Josip Vibovec · MMOS 1. seminarski rad
+#
+#  Svaki push na main i svaki pull request:
+#    izgradi sliku → pokreni kontejner → provjeri /health i build-info
+#    → provjeri korisnika (non-root) i stranicu 404. Ništa se ne objavljuje.
+#
+#  Oznaka verzije (npr. git tag v1.8.5) dodatno:
+#    izgradi sliku za amd64 + arm64 → objavi na Docker Hub (1.8.5 i latest)
+#    → ažuriraj README na Docker Hubu → pokreni tu verziju na Renderu
+#    → pričekaj i provjeri da javna stranica radi na novoj verziji.
+#
+#  Potrebne tajne (GitHub → Settings → Secrets and variables → Actions):
+#    DOCKERHUB_TOKEN     – Docker Hub pristupni token (Read, Write, Delete)
+#    RENDER_DEPLOY_HOOK  – Render deploy hook URL (Settings → Deploy Hook)
+# =====================================================================
+name: Docker CI/CD
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  SLIKA: josipv19/josip-os
+  DOCKERHUB_KORISNIK: josipv19
+  JAVNA_ADRESA: https://josipvibovec.from.hr
+
+permissions:
+  contents: read
+
+jobs:
+  izgradnja:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preuzmi kod
+        uses: actions/checkout@v4
+
+      # Verzija: iz oznake (v1.8.5 → 1.8.5) ili iz ARG VERSION u Dockerfileu
+      - name: Odredi verziju i datum izgradnje
+        id: meta
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            VERZIJA="${GITHUB_REF_NAME#v}"
+          else
+            VERZIJA="$(sed -n 's/^ARG VERSION=//p' Dockerfile)"
+          fi
+          echo "verzija=$VERZIJA" >> "$GITHUB_OUTPUT"
+          echo "datum=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          echo "Verzija: $VERZIJA, commit: ${GITHUB_SHA::7}"
+
+      # Oznaka v1.8.5 mora odgovarati ARG VERSION u Dockerfileu
+      - name: Provjeri da se oznaka i Dockerfile slažu
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          U_DATOTECI="$(sed -n 's/^ARG VERSION=//p' Dockerfile)"
+          if [ "$U_DATOTECI" != "${{ steps.meta.outputs.verzija }}" ]; then
+            echo "::error::Oznaka je ${{ steps.meta.outputs.verzija }}, a u Dockerfileu piše $U_DATOTECI"
+            exit 1
+          fi
+
+      - name: QEMU (izgradnja za arm64)
+        uses: docker/setup-qemu-action@v3
+
+      - name: Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # 1) Testna izgradnja za amd64, učitana u lokalni Docker runnera
+      - name: Testna izgradnja
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: josip-os:test
+          build-args: |
+            VERSION=${{ steps.meta.outputs.verzija }}
+            BUILD_DATE=${{ steps.meta.outputs.datum }}
+            VCS_REF=${{ github.sha }}
+
+      # 2) Kontejner mora raditi: /health → OK, build-info → ista verzija, ne root
+      - name: Test kontejnera
+        run: |
+          docker run -d --name test -p 8080:8080 josip-os:test
+          for i in $(seq 1 20); do curl -fs http://localhost:8080/health && break; sleep 1; done
+          echo
+          curl -fs http://localhost:8080/health | grep -q OK
+          curl -fs http://localhost:8080/build-info.json | tee /tmp/bi.json
+          grep -q '"verzija":"${{ steps.meta.outputs.verzija }}"' /tmp/bi.json
+          test "$(docker exec test whoami)" = "nginx"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/nepostoji)" = "404"
+          docker rm -f test
+
+      # ---------- samo za oznaku verzije (v*) ----------
+      - name: Prijava na Docker Hub
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: docker/login-action@v3
+        with:
+          username: ${{ env.DOCKERHUB_KORISNIK }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Izgradnja i objava (amd64 + arm64)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: |
+            ${{ env.SLIKA }}:${{ steps.meta.outputs.verzija }}
+            ${{ env.SLIKA }}:latest
+          build-args: |
+            VERSION=${{ steps.meta.outputs.verzija }}
+            BUILD_DATE=${{ steps.meta.outputs.datum }}
+            VCS_REF=${{ github.sha }}
+
+      - name: README na Docker Hub
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ env.DOCKERHUB_KORISNIK }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ${{ env.SLIKA }}
+          short-description: "Josip OS - interaktivna osobna stranica u obliku mini OS-a, nginx (non-root), port 8080"
+          readme-filepath: ./README.md
+
+      # Render pokreće točno ovu verziju (imgURL mora biti URL-kodiran)
+      - name: Pokretanje na Renderu
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          IMG="docker.io%2F${SLIKA//\//%2F}%3A${{ steps.meta.outputs.verzija }}"
+          curl -fsS -X POST "${HOOK}&imgURL=${IMG}" -o /dev/null
+          echo "Render: pokrenuta verzija ${{ steps.meta.outputs.verzija }}"
+
+      - name: Provjera javne stranice
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          for i in $(seq 1 40); do
+            V="$(curl -fs "$JAVNA_ADRESA/build-info.json?t=$(date +%s)" | sed -n 's/.*"verzija":"\([^"]*\)".*/\1/p')"
+            echo "pokušaj $i: javna verzija = ${V:-nedostupno}"
+            [ "$V" = "${{ steps.meta.outputs.verzija }}" ] && exit 0
+            sleep 15
+          done
+          echo "::error::Javna stranica nije prešla na novu verziju u 10 minuta"
+          exit 1
